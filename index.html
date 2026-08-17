@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Certificats médicaux — Dr Sarah Namer, Nice</title>
+<meta name="description" content="Rédaction et impression de certificats médicaux et arrêts de travail à en-tête du cabinet du Dr Sarah Namer." />
+<style>
+  :root{--bg:#f2f7f8;--fg:#1b2b33;--muted:#5c7079;--card:#fff;--border:#d8e3e6;--primary:#1f6b7d;--primary-fg:#fff;--radius:10px}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--fg)}
+  header{background:var(--card);border-bottom:1px solid var(--border)}
+  .bar{max-width:1200px;margin:0 auto;padding:18px 24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+  h1{font-size:18px;margin:0}
+  .sub{color:var(--muted);font-size:14px;margin:2px 0 0}
+  main{max-width:1200px;margin:0 auto;padding:24px;display:grid;gap:28px;grid-template-columns:360px 1fr}
+  @media (max-width:1100px){main{grid-template-columns:1fr}}
+  .panel{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:18px}
+  label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+  input,textarea,select{width:100%;padding:9px 11px;border:1px solid var(--border);border-radius:8px;font:inherit;background:#fff;color:inherit}
+  .row{display:grid;grid-template-columns:90px 1fr;gap:12px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--border);background:#fff;color:inherit;padding:7px 12px}
+  button.primary,button.on{background:var(--primary);border-color:var(--primary);color:var(--primary-fg)}
+  .hint{font-size:12px;color:var(--muted)}
+  .hidden{display:none}
+  .viewport{overflow-x:auto}
+  @media screen{.viewport{zoom:.78}}
+  @media screen and (max-width:1100px){.viewport{zoom:.45}}
+  .sheet{width:210mm;min-height:297mm;background:#fff;color:#111;font-family:"Times New Roman",Georgia,serif;padding:22mm 20mm;margin:0 auto;box-shadow:0 10px 40px -12px rgba(0,0,0,.25)}
+  .head{display:flex;align-items:flex-start;justify-content:space-between}
+  .head .doc{padding-left:40px;text-align:center}
+  .doc .n{font-size:15pt;font-weight:700;margin:0}
+  .doc p.i{font-size:10pt;font-style:italic;margin:2px 0}
+  .date{font-size:11pt}
+  .body{margin-top:64px;font-size:11pt;line-height:1.7}
+  .body p{margin:0 0 18px}
+  .foot{margin-top:96px;display:flex;align-items:flex-end;justify-content:space-between;font-size:11pt}
+  .foot img{height:110px;width:auto;mix-blend-mode:multiply}
+  .pg{margin-top:120px;text-align:right;font-size:10pt}
+  @media print{
+    @page{size:A4;margin:0}
+    body{background:#fff}
+    .no-print{display:none!important}
+    main{display:block;padding:0;max-width:none}
+    .viewport{zoom:1}
+    .sheet{width:100%;min-height:100vh;box-shadow:none}
+  }
+</style>
+</head>
+<body>
+<header class="no-print">
+  <div class="bar">
+    <div>
+      <h1>Cabinet Dr Sarah Namer</h1>
+      <p class="sub">45 Boulevard de Cimiez · 06000 Nice</p>
+    </div>
+    <button class="primary" onclick="window.print()">Imprimer / Enregistrer en PDF</button>
+  </div>
+</header>
+
+<main>
+  <section class="panel no-print">
+    <div>
+      <label>Type de document</label>
+      <div class="chips" id="kinds"></div>
+    </div>
+
+    <div class="row">
+      <div><label for="civ">Civilité</label><input id="civ" value="Mme" /></div>
+      <div><label for="pat">Nom du patient</label><input id="pat" placeholder="BOUTRY Lea" /></div>
+    </div>
+
+    <div><label for="adr">Adresse</label><input id="adr" placeholder="35 boulevard Victor Hugo, 06000 NICE" /></div>
+    <div><label for="dat">Date du certificat</label><input id="dat" type="date" /></div>
+
+    <div class="row2 hidden" id="dates">
+      <div><label for="from" id="fromLbl">Du</label><input id="from" type="date" /></div>
+      <div id="toWrap"><label for="to">Au (inclus)</label><input id="to" type="date" /></div>
+    </div>
+
+    <div class="hidden" id="outWrap">
+      <label>Sorties</label>
+      <div class="chips">
+        <button type="button" id="outNo" class="on">Non autorisées</button>
+        <button type="button" id="outYes">Autorisées</button>
+      </div>
+    </div>
+
+    <div class="hidden" id="sportWrap"><label for="sport">Discipline</label><input id="sport" placeholder="football" /></div>
+    <div class="hidden" id="freeWrap"><label for="free">Texte du certificat</label><textarea id="free" rows="5" placeholder="et atteste que…"></textarea></div>
+
+    <div>
+      <label for="sig">Signature / cachet (image)</label>
+      <input id="sig" type="file" accept="image/*" />
+      <p class="hint">L'image reste sur votre ordinateur, rien n'est envoyé en ligne.</p>
+    </div>
+
+    <p class="hint">Document destiné à un usage professionnel par le médecin signataire. Vérifiez le contenu avant impression et signature.</p>
+  </section>
+
+  <section class="viewport">
+    <div class="sheet">
+      <div class="head">
+        <div class="doc">
+          <p class="n">Dr Sarah Namer</p>
+          <p class="i">45 Boulevard de Cimiez</p>
+          <p class="i">06000 Nice</p>
+          <p class="i">Tél: 04 92 14 83 03</p>
+        </div>
+        <p class="date">Le <span id="dLong">…</span></p>
+      </div>
+      <div class="body" id="body"></div>
+      <div class="foot">
+        <p>Fait à Nice, le <span id="dShort">…</span></p>
+        <img id="sigImg" alt="Signature du Dr Sarah Namer" style="display:none" />
+      </div>
+      <p class="pg">1/1</p>
+    </div>
+  </section>
+</main>
+
+<script>
+  const DOC_UPPER = "NAMER SARAH";
+  const KINDS = [
+    ["consultation","Consultation"],["arret","Arrêt de travail"],
+    ["reprise","Reprise du travail"],["sport","Aptitude au sport"],["libre","Texte libre"]
+  ];
+  const $ = id => document.getElementById(id);
+  let kind = "consultation", outings = "non";
+
+  const today = new Date().toISOString().slice(0,10);
+  $("dat").value = today; $("from").value = today; $("to").value = today;
+
+  const chips = $("kinds");
+  KINDS.forEach(([id,label]) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = label; b.dataset.k = id;
+    if (id === kind) b.className = "on";
+    b.onclick = () => { kind = id; [...chips.children].forEach(c => c.className = c.dataset.k === id ? "on" : ""); render(); };
+    chips.appendChild(b);
+  });
+  $("outNo").onclick = () => { outings="non"; $("outNo").className="on"; $("outYes").className=""; render(); };
+  $("outYes").onclick = () => { outings="oui"; $("outYes").className="on"; $("outNo").className=""; render(); };
+  $("sig").onchange = e => {
+    const f = e.target.files[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = () => { $("sigImg").src = r.result; $("sigImg").style.display = "block"; };
+    r.readAsDataURL(f);
+  };
+  document.querySelectorAll("input,textarea").forEach(el => el.addEventListener("input", render));
+
+  const fmt = d => d ? d.split("-").reverse().join("/") : "…";
+  const fmtLong = d => d ? new Date(d+"T12:00:00").toLocaleDateString("fr-FR",{day:"2-digit",month:"short",year:"numeric"}) : "…";
+  const days = (a,b) => (!a||!b) ? 0 : Math.max(0, Math.round((new Date(b+"T12:00:00")-new Date(a+"T12:00:00"))/86400000)+1);
+
+  function render(){
+    const civ=$("civ").value, pat=$("pat").value||"…", adr=$("adr").value||"…";
+    const date=$("dat").value, from=$("from").value, to=$("to").value;
+    const who = civ+" "+pat, home = "demeurant "+adr;
+    const intro = `Je soussignée Docteur ${DOC_UPPER} certifie avoir vu ce jour en consultation`;
+    let lines;
+    if (kind==="arret") lines=[intro,who,home,`et atteste que son état de santé justifie un arrêt de travail de ${days(from,to)} jour(s), du ${fmt(from)} au ${fmt(to)} inclus.`,`Sorties ${outings==="oui"?"autorisées":"non autorisées"}.`];
+    else if (kind==="reprise") lines=[intro,who,home,`et atteste que son état de santé lui permet de reprendre son activité professionnelle à compter du ${fmt(from)}.`];
+    else if (kind==="sport") lines=[`Je soussignée Docteur ${DOC_UPPER} certifie avoir examiné ce jour`,who,home,`et n'avoir constaté, à ce jour, aucune contre-indication apparente à la pratique du ${$("sport").value||"…"}, y compris en compétition.`];
+    else if (kind==="libre") lines=[intro,who,home,$("free").value||"…"];
+    else lines=[intro,who,home];
+
+    $("body").innerHTML = lines.map(l => "<p></p>").join("");
+    [...$("body").children].forEach((p,i) => p.textContent = lines[i]);
+    $("dLong").textContent = fmtLong(date);
+    $("dShort").textContent = fmt(date);
+
+    $("dates").classList.toggle("hidden", kind!=="arret" && kind!=="reprise");
+    $("toWrap").classList.toggle("hidden", kind!=="arret");
+    $("fromLbl").textContent = kind==="arret" ? "Du" : "Reprise le";
+    $("outWrap").classList.toggle("hidden", kind!=="arret");
+    $("sportWrap").classList.toggle("hidden", kind!=="sport");
+    $("freeWrap").classList.toggle("hidden", kind!=="libre");
+  }
+  render();
+</script>
+</body>
+</html>
